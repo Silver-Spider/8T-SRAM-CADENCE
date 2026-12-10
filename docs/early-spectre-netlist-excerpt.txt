@@ -1,0 +1,64 @@
+// Library name: FOV_AAT_8T_SRAM
+// Cell name: Precharge
+// View name: schematic
+subckt Precharge PREB RBL VDD
+    PM0 (RBL PREB VDD VDD) gpdk090_pmos1v w=(400n) l=100n as=112f ad=112f \
+        ps=1.36u pd=1.36u m=(1)*(1) simM=(1)*(1)
+ends Precharge
+// End of subcircuit definition.
+
+// Library name: FOV_AAT_8T_SRAM
+// Cell name: Sense_Amplifier
+// View name: schematic
+subckt Sense_Amplifier DATA_OUT GND RBL VBIAS VDD VREF
+    PM2 (DATA_OUT SENSE VDD VDD) gpdk090_pmos1v w=(400n) l=100n as=112f \
+        ad=112f ps=1.36u pd=1.36u m=(1)*(1) simM=(1)*(1)
+    PM1 (SENSE N1 VDD VDD) gpdk090_pmos1v w=(400n) l=100n as=112f ad=112f \
+        ps=1.36u pd=1.36u m=(1)*(1) simM=(1)*(1)
+    PM0 (N1 N1 VDD VDD) gpdk090_pmos1v w=(400n) l=100n as=112f ad=112f \
+        ps=1.36u pd=1.36u m=(1)*(1) simM=(1)*(1)
+    NM3 (DATA_OUT SENSE GND GND) gpdk090_nmos1v w=(200n) l=100n as=77.6f \
+        ad=77.6f ps=1.16u pd=1.16u m=(1)*(1) simM=(1)*(1)
+    NM2 (TAIL VBIAS GND GND) gpdk090_nmos1v w=(200n) l=100n as=77.6f \
+        ad=77.6f ps=1.16u pd=1.16u m=(1)*(1) simM=(1)*(1)
+    NM1 (SENSE VREF TAIL GND) gpdk090_nmos1v w=(200n) l=100n as=77.6f \
+        ad=77.6f ps=1.16u pd=1.16u m=(1)*(1) simM=(1)*(1)
+    NM0 (N1 RBL TAIL GND) gpdk090_nmos1v w=(200n) l=100n as=77.6f ad=77.6f \
+        ps=1.16u pd=1.16u m=(1)*(1) simM=(1)*(1)
+ends Sense_Amplifier
+// End of subcircuit definition.
+
+// Library name: FOV_AAT_8T_SRAM
+// Cell name: SRAM_8T_TB
+// View name: schematic
+I0 (0 Q QB RBL RWL VDD WBL WBLB WWL) SRAM_8T
+I1 (PREB RBL VDD) Precharge
+I2 (DATA_OUT 0 RBL VBIAS VDD VREF) Sense_Amplifier
+V2 (VBIAS 0) vsource dc=600.0m type=dc
+V1 (VREF 0) vsource dc=500.0m type=dc
+V0 (VDD 0) vsource dc=1.0 type=dc
+V7 (PREB 0) vsource type=pulse val0=1 val1=0 period=20n delay=10n \
+        rise=100p fall=100p width=4n
+V6 (RWL 0) vsource type=pulse val0=0 val1=1 period=20n delay=16n rise=100p \
+        fall=100p width=3n
+V5 (WWL 0) vsource type=pulse val0=0 val1=1 period=20n delay=1n rise=100p \
+        fall=100p width=4n
+V4 (WBLB 0) vsource type=pulse val0=1 val1=0 period=40n delay=20n \
+        rise=100p fall=100p width=20n
+V3 (WBL 0) vsource type=pulse val0=0 val1=1 period=40 _gpar0 delay=20 _gpar0 \
+         rise=100 _gpar1  fall=100 _gpar1 width=20 _gpar0
+C0 (RBL 0) capacitor c=10f
+simulatorOptions options reltol=1e-3 vabstol=1e-6 iabstol=1e-12 temp=27 \
+    tnom=27 scalem=1.0 scale=1.0 gmin=1e-12 rforce=1 maxnotes=5 maxwarns=5 \
+    digits=5 cols=80 pivrel=1e-3 sensfile="../psf/sens.output" \
+    checklimitdest=psf
+tran tran stop=40n errpreset=moderate write="spectre.ic" \
+    writefinal="spectre.fc" annotate=status maxiters=5
+finalTimeOP info what=oppoint where=rawfile
+modelParameter info what=models where=rawfile
+element info what=inst where=rawfile
+outputParameter info what=output where=rawfile
+designParamVals info what=parameters where=rawfile
+primitives info what=primitives where=rawfile
+subckts info what=subckts  where=rawfile
+saveOptions options save=allpub
