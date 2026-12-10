@@ -12,7 +12,7 @@ Each row covers one 20 ns cycle. The table gives approximate observed waveform w
 
 During write, WBL/WBLB drive Q/QB through the enabled access pair. During precharge, the PMOS brings RBL high with the read stack disabled. For a stored 0, QB is high, so asserting RWL discharges RBL and DATA_OUT falls. For a stored 1, QB is low and RBL stays precharged during evaluation, so DATA_OUT stays high. A high DATA_OUT during precharge reflects the charged RBL. Decode it after RWL rises and the output settles.
 
-[Original 0 → 1 → 0 capture](../images/transient-010.png) · [Annotated 1 → 0 → 1 capture](../images/transient-101-annotated.png)
+[Original 0 → 1 → 0 capture](images/transient-010.png) · [Annotated 1 → 0 → 1 capture](images/transient-101-annotated.png)
 
 ## Preliminary ADE L readings
 
@@ -28,4 +28,4 @@ For a delay measurement, subtract the trigger's 0.5 V crossing time from the tar
 
 For the V0 rail, select and save current at the positive source terminal, apply the sign for delivered current, multiply by VDD, and average over a stated time window. Measure energy by integrating the delivered power over a stated interval. The captured current average covers the V0 rail and the bias and stimulus sources are independently driven.
 
-[ADE output table](../images/ade-output-table.png) · [V0 current selection](../images/supply-current-selection.png) · [Presentation](presentation.pdf)
+[ADE output table](images/ade-output-table.png) · [V0 current selection](images/supply-current-selection.png) · [Presentation](8T-SRAM-PRESENTATION.pdf)

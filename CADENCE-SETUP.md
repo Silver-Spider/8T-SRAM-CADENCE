@@ -1,6 +1,6 @@
 # Design and simulation in Cadence
 
-This guide documents the original schematic workflow. Use Cadence Virtuoso with gpdk090 devices, ADE L for setup, Spectre for transient simulation, and ViVA for plotting. The native Cadence cellviews, Spectre netlist, PDK models and raw simulation database were unavailable for this repository. The [schematic captures](../images/README.md) and the [presentation](presentation.pdf) document the wiring and settings.
+This guide documents the original schematic workflow. Use Cadence Virtuoso with gpdk090 devices, ADE L for setup, Spectre for transient simulation, and ViVA for plotting. The native Cadence cellviews, Spectre netlist, PDK models and raw simulation database were unavailable for this repository. The [schematic captures](images/README.md) and the [presentation](8T-SRAM-PRESENTATION.pdf) document the wiring and settings.
 
 ## Schematic hierarchy
 
@@ -11,7 +11,7 @@ This guide documents the original schematic workflow. Use Cadence Virtuoso with 
 | `Sense_Amplifier` | RBL/VREF differential pair, current-mirror load, VBIAS-controlled tail device, and two CMOS output inverters |
 | `SRAM_8T_TB` | Integrates the cell and peripherals with the voltage sources and a 10 fF RBL-to-ground capacitor |
 
-The screenshots in the [figure index](../images/README.md) show the bitcell, symbols, individual peripherals, and complete testbench. The original Cadence captures identify the project library as `FOV_AAT_8T_SRAM`.
+The screenshots in the [figure index](images/README.md) show the bitcell, symbols, individual peripherals, and complete testbench. The original Cadence captures identify the project library as `FOV_AAT_8T_SRAM`.
 
 ## Supply and stimulus
 
@@ -34,10 +34,10 @@ The timing windows are approximate readings from the waveform. The schematic lab
 2. Check and save the testbench. Configure ADE L with Spectre and the locally installed gpdk090 model setup.
 3. Set transient stop time to 60 ns. Save `WBL`, `WBLB`, `WWL`, `RWL`, `PREB`, `Q`, `QB`, `RBL` and `DATA_OUT` as outputs.
 4. Netlist and run. In ViVA, check the write with WWL high, the hold interval with both word lines low, and the read with RWL high after PREB returns high. Sample DATA_OUT after settling in the RWL window.
-5. To exercise the complementary sequence, swap the pulse voltage levels for both write bitlines and rerun with the same control timings. Compare with the [annotated 1 → 0 → 1 capture](../images/transient-101-annotated.png).
+5. To exercise the complementary sequence, swap the pulse voltage levels for both write bitlines and rerun with the same control timings. Compare with the [annotated 1 → 0 → 1 capture](images/transient-101-annotated.png).
 
-See [simulation results](results.md) for the observed states, measurement method and ADE readouts.
+See [simulation results](SIMULATION-RESULTS.md) for the observed states, measurement method and ADE readouts.
 
 ## Early Spectre netlist excerpt
 
-The [original debug excerpt](early-spectre-netlist-excerpt.txt) records the precharge circuit, an earlier seven-transistor sense-amplifier revision, source settings and an early 40 ns transient command. It begins after the bitcell definition and captures the malformed WBL parameters from that debugging step. Consult the final schematics and 60 ns waveforms above for the completed revision.
+The [original debug excerpt](SPECTRE-DEBUG-EXCERPT.txt) records the precharge circuit, an earlier seven-transistor sense-amplifier revision, source settings and an early 40 ns transient command. It begins after the bitcell definition and captures the malformed WBL parameters from that debugging step. Consult the final schematics and 60 ns waveforms above for the completed revision.

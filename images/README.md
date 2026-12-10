@@ -15,4 +15,4 @@
 | [ADE output table](ade-output-table.png) | Saved signals and preliminary calculator readouts |
 | [Supply-current selection](supply-current-selection.png) | Calculator input for the V0 positive terminal |
 
-The [presentation](../docs/presentation.pdf) includes circuit and ADE captures from the project. The [results notes](../docs/results.md) explain how to read the traces.
+The [presentation](../8T-SRAM-PRESENTATION.pdf) includes circuit and ADE captures from the project. The [results notes](../SIMULATION-RESULTS.md) explain how to read the traces.
