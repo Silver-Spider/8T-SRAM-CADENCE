@@ -1,6 +1,6 @@
 # Design and simulation in Cadence
 
-This guide documents the original schematic workflow. Use Cadence Virtuoso with gpdk090 devices, ADE L for setup, Spectre for transient simulation, and ViVA for plotting. The native Cadence cellviews, Spectre netlist, PDK models and raw simulation database were unavailable for this repository. The screenshots and the [AAT report](aat-report.pdf) document the wiring and settings.
+This guide documents the original schematic workflow. Use Cadence Virtuoso with gpdk090 devices, ADE L for setup, Spectre for transient simulation, and ViVA for plotting. The native Cadence cellviews, Spectre netlist, PDK models and raw simulation database were unavailable for this repository. The [schematic captures](../images/README.md) and the [presentation](presentation.pdf) document the wiring and settings.
 
 ## Schematic hierarchy
 
@@ -11,7 +11,7 @@ This guide documents the original schematic workflow. Use Cadence Virtuoso with 
 | `Sense_Amplifier` | RBL/VREF differential pair, current-mirror load, VBIAS-controlled tail device, and two CMOS output inverters |
 | `SRAM_8T_TB` | Integrates the cell and peripherals with the voltage sources and a 10 fF RBL-to-ground capacitor |
 
-The screenshots in the [figure index](../images/README.md) show the bitcell, symbols, individual peripherals, and complete testbench. The report identifies the project library as `FOV_AAT_8T_SRAM`.
+The screenshots in the [figure index](../images/README.md) show the bitcell, symbols, individual peripherals, and complete testbench. The original Cadence captures identify the project library as `FOV_AAT_8T_SRAM`.
 
 ## Supply and stimulus
 

@@ -1,6 +1,6 @@
 # 8T CMOS SRAM in Cadence Virtuoso
 
-P. Charan · Fundamentals of VLSI AAT, B.M.S. College of Engineering
+P. Charan · Fundamentals of VLSI, B.M.S. College of Engineering
 
 I designed a one-bit 8-transistor SRAM cell in Cadence Virtuoso using the gpdk090 CMOS process. I integrated a PMOS read-bitline precharge device and a differential sense amplifier, then verified write, hold and read operation in Spectre with a 1 V supply and a 10 fF read-bitline load.
 
@@ -28,7 +28,6 @@ Each run spans 60 ns. The approximate read windows are 16–19, 36–39 and 56�
 | [Design and simulation guide](docs/README.md) | Circuit blocks, supply and stimulus settings, and Cadence workflow |
 | [Simulation results](docs/results.md) | Timing windows, expected read levels, and preliminary ADE readings |
 | [Figure index](images/README.md) | Original schematic, testbench, ViVA waveforms, and ADE captures |
-| [AAT report](docs/aat-report.pdf) | Circuit design, simulation evidence, discussion and references |
-| [Presentation PDF](docs/aat-presentation.pdf) · [Editable PowerPoint](docs/aat-presentation.pptx) | 30 slides covering the design, three operating cycles and results |
+| [Presentation PDF](docs/presentation.pdf) · [Editable PowerPoint](docs/presentation.pptx) | 30 slides covering the design, three operating cycles and results |
 
 The repository contains schematic-level documentation and screenshots. Re-running the original simulation requires the Cadence library and gpdk090 model setup. A matched 6T comparison, static noise margin characterization, and layout verification remain outside the demonstrated scope.

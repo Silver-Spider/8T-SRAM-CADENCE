@@ -28,4 +28,4 @@ For a delay measurement, subtract the trigger's 0.5 V crossing time from the tar
 
 For the V0 rail, select and save current at the positive source terminal, apply the sign for delivered current, multiply by VDD, and average over a stated time window. Measure energy by integrating the delivered power over a stated interval. The captured current average covers the V0 rail and the bias and stimulus sources are independently driven.
 
-[ADE output table](../images/ade-output-table.png) · [V0 current selection](../images/supply-current-selection.png) · [AAT report](aat-report.pdf) · [Presentation](aat-presentation.pdf)
+[ADE output table](../images/ade-output-table.png) · [V0 current selection](../images/supply-current-selection.png) · [Presentation](presentation.pdf)
